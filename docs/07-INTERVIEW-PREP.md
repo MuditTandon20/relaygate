@@ -55,7 +55,7 @@ Say clearly: savings depend on the price ratio and traffic; the *relative* lesso
 - Built **RelayGate**, a multi-tenant, OpenAI-compatible LLM gateway (FastAPI, asyncio, Prometheus, OpenTelemetry) with per-tenant data-residency/PII policies for healthcare, fintech and e-commerce.
 - Implemented cost-aware routing with quality-gated escalation and a semantic cache with an entity guard; replay benchmark showed 98% cost reduction vs an always-large baseline with zero false/stale hits (ablation without guard: 19 wrong answers).
 - Engineered reliability: token-bucket RPM/TPM limits, reserve-and-settle budgets safe under concurrency, jittered retries, circuit breakers and fallback chains; SSE streaming with partial billing.
-- 60+ deterministic tests (fake clock, fault-injecting providers) at 95% coverage; benchmark safety gates in CI.
+- 61 deterministic tests (fake clock, fault-injecting providers) at 95% coverage; benchmark safety gates in CI.
 
 ## 6. Extensions (each = new talking point)
 1. Redis-backed limiter/ledger/cache + docker-compose with 3 replicas (prove §6 of the playbook).

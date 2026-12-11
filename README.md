@@ -75,11 +75,11 @@ copy, then authenticate on the gateway host with `ant auth login` (or set `ANTHR
 | 03 | [LLD](docs/03-LLD.md) | modules, algorithms (token bucket, reservation, cache, routing, breaker), API |
 | 04 | [Decisions](docs/04-DECISIONS.md) | 15 ADRs with alternatives and trade-offs |
 | 05 | [Tools explained](docs/05-TOOLS-EXPLAINED.md) | each concept simply + interview Q&A |
-| 06 | [Debugging playbook](docs/06-DEBUGGING-PLAYBOOK.md) | 14 scenarios, 4 real ones from this build |
+| 06 | [Debugging playbook](docs/06-DEBUGGING-PLAYBOOK.md) | 16 scenarios, 6 real ones from this build |
 | 07 | [Interview prep](docs/07-INTERVIEW-PREP.md) | pitch, whiteboard, 16 Q&As, résumé bullets |
 
 ## Status
-60 tests · 95% coverage · lint clean · benchmark gates pass. Educational project; mock
+61 tests · 95% coverage · lint clean · benchmark gates pass. Educational project; mock
 providers and prices are simulated.
 
 ## License

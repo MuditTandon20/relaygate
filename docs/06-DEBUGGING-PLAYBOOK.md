@@ -1,6 +1,6 @@
 # 06 — Debugging Playbook: "if THIS happens, debug it like THIS"
 
-**Symptom → Hypotheses → Investigate → Fix → Prevent.** §1–§3 happened while building this.
+**Symptom → Hypotheses → Investigate → Fix → Prevent.** §1–§3 and §14–§16 happened while building this.
 
 ---
 
@@ -82,6 +82,24 @@ assertion as "code and spec disagree" — then check both. Also an insight: high
 
 ## 14. Lint autofix changed code shape ✅ real
 `ruff --fix` rewrote a `"...".split()` stopword list into a 371-char line (then failed E501). Review autofix diffs like any other change.
+
+## 15. Green locally (3.10), red in CI (3.12): "concurrency" test wasn't concurrent ✅ real
+**Symptom:** `test_concurrent_requests_cannot_overspend` passed on Windows/Python 3.10 and failed
+on Linux/Python 3.12: all 50 requests succeeded, none were rejected for budget.
+**Hypotheses:** OS difference · float/rounding · budget logic broken on 3.12 · scheduling difference.
+**Investigate:** the failure showed only successes and spend still ≤ budget → the gateway was
+right, the requests simply never *overlapped*. Python 3.12 rewrote `asyncio.wait_for()` to
+run the coroutine directly instead of wrapping it in a new Task. Our mock provider never
+awaited anything, so on 3.12 each request ran start-to-finish without yielding; on 3.10 the
+extra Task created a yield point and requests interleaved.
+**Fix:** give the mock real I/O latency (`await asyncio.sleep`) in that test, so overlap is
+guaranteed by the test, not by interpreter internals; add the sequential counterpart test.
+**Lessons:** (1) a concurrency test must *force* overlap; (2) "works on my machine" → diff the
+environment (OS, Python version) first; (3) the CI matrix (3.10 + 3.12) exists exactly for this.
+
+## 16. Docs full of "Ã—" and "â€”" after a scripted edit ✅ real
+**Cause:** Windows PowerShell 5.1 `Get-Content` read BOM-less UTF-8 as ANSI, then wrote it back.
+**Fix:** restore from git, edit with a UTF-8-aware tool. **Prevent:** grep diffs for `Ã`/`â€` before committing.
 
 ## Method (say this in interviews)
 Reproduce small → observe (headers, metrics, traces, counters) → hypothesise 2–3 causes →

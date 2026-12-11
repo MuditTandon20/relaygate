@@ -139,12 +139,25 @@ async def test_concurrent_requests_cannot_overspend(gw):
     """50 parallel requests vs a budget that fits only a few worst-case reservations.
     Worst case per request ~16k micros (small max_tokens + large escalation max_tokens)."""
     t = tenant(gw, "shopfast", monthly_budget_micros=60_000)
+    # Real I/O latency so requests genuinely overlap. Without it the mock never yields and,
+    # on Python 3.12+ (wait_for no longer spawns a Task), each request ran to completion
+    # before the next started: the "concurrency" test was not concurrent. Playbook §15.
+    gw.providers["acme"].latency_s = 0.01
     results = await asyncio.gather(*[gw.chat(t, req(f"unique question {i}", temperature=1)) for i in range(50)],
                                    return_exceptions=True)
     ok = [r for r in results if not isinstance(r, Exception)]
     rejected = [r for r in results if isinstance(r, GatewayError) and r.status == 402]
     assert ok and rejected and len(ok) + len(rejected) == 50
     assert gw.ledger.usage(t)["spent_micros"] <= 60_000 and gw.ledger.usage(t)["reserved_micros"] == 0
+
+
+async def test_sequential_requests_free_their_reservations(gw):
+    """The flip side: the same budget serves all 50 requests when they don't overlap,
+    because each settles (actual cost is tiny) before the next reserves."""
+    t = tenant(gw, "shopfast", monthly_budget_micros=60_000)
+    for i in range(50):
+        await gw.chat(t, req(f"unique question {i}", temperature=1))
+    assert gw.ledger.usage(t)["reserved_micros"] == 0
 
 
 async def test_streaming_relays_tokens_bills_and_caches(gw):
