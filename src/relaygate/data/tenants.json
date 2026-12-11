@@ -1,0 +1,70 @@
+{
+  "_comment": "Only SHA-256 hashes of API keys are stored. Dev keys (test values) are listed in README.",
+  "tenants": [
+    {
+      "id": "mediclinic",
+      "name": "MediClinic Health",
+      "industry": "healthcare",
+      "_why": "PHI must never leave our infrastructure -> self-hosted (local) models only.",
+      "key_sha256": [
+        "7e94900da454ba0751bba2ca3325b68732a8f3f3b9a08f9a990246dc37ee77e3"
+      ],
+      "allowed_locations": [
+        "local"
+      ],
+      "pii_mode": "allow",
+      "cache_enabled": true,
+      "cache_ttl_s": 3600,
+      "cache_threshold": 0.9,
+      "rpm": 120,
+      "tpm": 60000,
+      "monthly_budget_usd": 50,
+      "routing": "cost",
+      "escalation": true
+    },
+    {
+      "id": "northbank",
+      "name": "NorthBank",
+      "industry": "fintech",
+      "_why": "Customer data may not go to third parties -> requests containing PII are pinned to local models. Rates change often -> short cache TTL + tag invalidation.",
+      "key_sha256": [
+        "a66f24c363bbad29fbf3967f5bc74c772c267a12e68394ee09e39e01b272a73d"
+      ],
+      "allowed_locations": [
+        "external",
+        "local"
+      ],
+      "pii_mode": "local_only",
+      "cache_enabled": true,
+      "cache_ttl_s": 300,
+      "cache_threshold": 0.93,
+      "rpm": 60,
+      "tpm": 40000,
+      "monthly_budget_usd": 200,
+      "routing": "cost",
+      "escalation": true
+    },
+    {
+      "id": "shopfast",
+      "name": "ShopFast",
+      "industry": "ecommerce",
+      "_why": "High-volume FAQ traffic, cost-sensitive -> aggressive caching; PII is redacted before external models.",
+      "key_sha256": [
+        "0dd65fb03ea57549e16efc9c618e15539e838180bdc614977a91f0c4b4d27837"
+      ],
+      "allowed_locations": [
+        "external",
+        "local"
+      ],
+      "pii_mode": "redact",
+      "cache_enabled": true,
+      "cache_ttl_s": 86400,
+      "cache_threshold": 0.88,
+      "rpm": 600,
+      "tpm": 400000,
+      "monthly_budget_usd": 100,
+      "routing": "cost",
+      "escalation": true
+    }
+  ]
+}

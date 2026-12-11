@@ -1,0 +1,13 @@
+{
+  "_comment": "Prices live in config, not code: a provider price change is a config change, not a deploy. Mock prices are illustrative. To use real Claude models: copy this file, set enabled=true and fill in prices from your current price sheet, then point RELAYGATE_MODELS_FILE at it.",
+  "models": [
+    {"name": "small-fast",  "provider": "acme",  "tier": "small", "location": "external", "priority": 1, "usd_per_mtok_in": 0.25, "usd_per_mtok_out": 1.25},
+    {"name": "small-alt",   "provider": "beta",  "tier": "small", "location": "external", "priority": 2, "usd_per_mtok_in": 0.30, "usd_per_mtok_out": 1.50},
+    {"name": "local-small", "provider": "local", "tier": "small", "location": "local",    "priority": 3, "usd_per_mtok_in": 0.05, "usd_per_mtok_out": 0.05},
+    {"name": "large-smart", "provider": "acme",  "tier": "large", "location": "external", "priority": 1, "usd_per_mtok_in": 5.00, "usd_per_mtok_out": 25.00},
+    {"name": "large-alt",   "provider": "beta",  "tier": "large", "location": "external", "priority": 2, "usd_per_mtok_in": 6.00, "usd_per_mtok_out": 30.00},
+    {"name": "local-large", "provider": "local", "tier": "large", "location": "local",    "priority": 3, "usd_per_mtok_in": 0.40, "usd_per_mtok_out": 1.20},
+    {"name": "claude-haiku-5-5", "provider": "anthropic", "tier": "small", "location": "external", "priority": 0, "enabled": false, "usd_per_mtok_in": null, "usd_per_mtok_out": null},
+    {"name": "claude-opus-5-5",  "provider": "anthropic", "tier": "large", "location": "external", "priority": 0, "enabled": false, "usd_per_mtok_in": null, "usd_per_mtok_out": null}
+  ]
+}
